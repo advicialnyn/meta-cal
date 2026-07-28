@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRO Scientific Calculator</title>
+<style>
+  :root { --bg:#0a0a0a; --panel:#1a1a1a; --btn:#2a2a2a; --btn2:#3a3a3a; --shift:#ffb400; --alpha:#8b5cf6; --orange:#ff6b00; --text:#eee; }
+  *{box-sizing:border-box; font-family: 'Segoe UI', Roboto, sans-serif; user-select:none;}
+  body{margin:0; background:var(--bg); color:var(--text); display:flex; justify-content:center; align-items:center; min-height:100vh; padding:10px;}
+  .calc{background:var(--panel); border-radius:16px; padding:12px; width:100%; max-width:420px; box-shadow:0 0 30px rgba(0,0,0,.6);}
+  .topbar{font-size:.75rem; display:flex; gap:12px; margin-bottom:6px; opacity:.7;}
+  .display{background:#dfe8d8; color:#000; border-radius:8px; padding:10px; min-height:100px; margin-bottom:10px;}
+  .display .expr{font-size:.9rem; min-height:20px; text-align:right; opacity:.7;}
+  .display .result{font-size:1.8rem; text-align:right; font-weight:600;}
+  .grid{display:grid; grid-template-columns:repeat(6,1fr); gap:6px;}
+  button{border:none; border-radius:8px; padding:10px 0; font-size:.85rem; background:var(--btn); color:var(--text); cursor:pointer;}
+  button:active{transform:scale(.95);}
+  button.shift{background:var(--shift); color:#000; font-weight:700;}
+  button.alpha{background:var(--alpha); color:#fff; font-weight:700;}
+  button.orange{background:var(--orange); color:#000; font-weight:700;}
+  .small{font-size:.65rem; opacity:.8;}
+  .shifted{color:var(--shift);} .alphad{color:var(--alpha);}
+</style>
+</head>
+<body>
+<div class="calc">
+  <div class="topbar">
+    <span id="mode">NORM</span>
+    <span id="angle">DEG</span>
+    <span id="shiftFlag"></span>
+    <span id="alphaFlag"></span>
+  </div>
+  <div class="display">
+    <div id="expr" class="expr"></div>
+    <div id="result" class="result">0</div>
+  </div>
+
+  <div class="grid">
+    <button onclick="toggleMenu()">☰</button>
+    <button class="alpha" onclick="toggleAlpha()">PRO</button>
+    <button onclick="add('Σ')">Σ</button>
+    <button onclick="settings()">⚙</button>
+    <button onclick="toggleSign()">±</button>
+    <button onclick="toggleAngle()">DEG</button>
+
+    <button class="shift" onclick="toggleShift()">SHIFT</button>
+    <button class="alpha" onclick="toggleAlpha()">ALPHA</button>
+    <button onclick="move('L')">◀</button>
+    <button onclick="move('R')">▶</button>
+    <button onclick="modeMenu()">MODE</button>
+    <button onclick="toggle2nd()">2nd</button>
+
+    <button onclick="solve()"><span class="shifted">SOLVE</span> CALC</button>
+    <button onclick="integral()"><span class="shifted">=</span> ∫dx</button>
+    <button onclick="move('U')">▲</button>
+    <button onclick="move('D')">▼</button>
+    <button onclick="add('^-1')">x⁻¹</button>
+    <button onclick="logxy()"><span class="shifted">Σ</span> Logₓy</button>
+
+    <button onclick="frac()"><span class="shifted">xʸ/z</span> x/y</button>
+    <button onclick="sqrt()"><span class="shifted">³√</span> √</button>
+    <button onclick="add('^2')"><span class="shifted">x³</span> x²</button>
+    <button onclick="pow()"><span class="shifted">ʸ√</span> xʸ</button>
+    <button onclick="log10()"><span class="shifted">10ˣ</span> Log</button>
+    <button onclick="ln()"><span class="shifted">eˣ</span> Ln</button>
+
+    <button onclick="neg()"><span class="shifted">∠</span> (-)</button>
+    <button onclick="deg()"><span class="shifted">FACT</span> °' "</button>
+    <button onclick="hyp()"><span class="shifted">|x|</span> hyp</button>
+    <button onclick="sin()"><span class="shifted">sin⁻¹</span> Sin</button>
+    <button onclick
